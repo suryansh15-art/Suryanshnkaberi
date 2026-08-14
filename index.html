@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17110f" />
+  <title>365 Days of Kaberi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <header class="hero" id="home">
+    <nav class="nav">
+      <a class="brand" href="#home">K <span>♥</span> S</a>
+      <a class="nav-pill" href="#surprises">Our world ↓</a>
+    </nav>
+
+    <div class="hero-photo" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <main class="hero-content">
+      <p class="eyebrow">Kaberi & Suryansh</p>
+      <h1>We have been together for</h1>
+
+      <div class="hours-wrap">
+        <span id="hoursCounter" class="hours-number">0</span>
+        <span class="hours-label">beautiful hours</span>
+      </div>
+
+      <div class="days-card">
+        <span id="daysCounter">0</span>
+        <div>
+          <strong>days together</strong>
+          <small>and still counting, always.</small>
+        </div>
+      </div>
+
+      <a class="scroll-button" href="#surprises">Open our little universe</a>
+    </main>
+
+    <div class="hero-note">15 August 2025 — forever started here</div>
+  </header>
+
+  <section class="section intro" id="surprises">
+    <p class="section-kicker">7 days. 7 surprises. One us.</p>
+    <h2>Everything I made for you,<br><em>kept in one place.</em></h2>
+    <p class="section-copy">Tap any card to enter that part of our story. Links can be added later without changing the design.</p>
+
+    <div class="surprise-grid">
+      <a class="surprise-card pdf" href="365-days-of-kaberi.pdf" target="_blank" rel="noopener">
+        <span class="card-number">01</span>
+        <div class="card-icon">↗</div>
+        <div class="card-bottom">
+          <small>Read</small>
+          <h3>365 Days of Kaberi</h3>
+          <p>Letters, feelings, and everything I never say properly.</p>
+        </div>
+      </a>
+
+      <a class="surprise-card game" href="#" data-placeholder-link>
+        <span class="card-number">02</span>
+        <div class="card-icon">▶</div>
+        <div class="card-bottom">
+          <small>Play</small>
+          <h3>The Adventures of Kaberi</h3>
+          <p>Across forests, rivers, mountains—and straight to me.</p>
+        </div>
+      </a>
+
+      <a class="surprise-card constellation" href="constellation/index.html">
+        <span class="card-number">03</span>
+        <div class="card-icon">✦</div>
+        <div class="card-bottom">
+          <small>Explore</small>
+          <h3>Our Constellation</h3>
+          <p>Every little memory turned into a star in our sky.</p>
+        </div>
+      </a>
+
+      <a class="surprise-card puzzle" href="puzzle/index.html">
+        <span class="card-number">04</span>
+        <div class="card-icon">◇</div>
+        <div class="card-bottom">
+          <small>Solve</small>
+          <h3>Our Puzzle</h3>
+          <p>Because somehow, every piece keeps leading back to us.</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section voice-section" id="voice-note">
+    <div class="voice-card">
+      <div class="voice-wave" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p>For the days when things feel a little heavier than usual.</p>
+      <button class="voice-play" id="voicePlay" type="button" aria-label="Play voice note">▶ Play this</button>
+      <div class="voice-progress" aria-hidden="true"><span id="voiceProgress"></span></div>
+      <audio id="voiceNote" preload="metadata" src="assets/audio/when-you-feel-low.mp3"></audio>
+    </div>
+  </section>
+
+  <section class="section bucket-section" id="bucket-list">
+    <div class="bucket-heading">
+      <div>
+        <p class="section-kicker">Not just dreams anymore</p>
+        <h2>Our Bucket List</h2>
+      </div>
+      <div class="progress-ring" aria-label="Bucket list progress">
+        <span id="bucketProgress">0%</span>
+      </div>
+    </div>
+
+    <p class="section-copy bucket-copy">Tick them whenever we finally do them. Add, tick, or update anything — it stays synced for both of us.</p>
+
+    <div id="bucketList" class="bucket-list"></div>
+
+    <form id="bucketForm" class="bucket-form">
+      <input id="bucketInput" type="text" maxlength="80" placeholder="Add one more dream for us…" autocomplete="off" />
+      <button type="submit">Add</button>
+    </form>
+  </section>
+
+  <section class="closing">
+    <p>One year down.</p>
+    <h2>A whole lifetime<br>still to go.</h2>
+    <div class="closing-heart">♥</div>
+    <small>Made only for Kaberi.</small>
+  </section>
+
+  <footer>
+    <span>365 Days of Kaberi</span>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+
+  <div class="peppa-follower" id="peppaFollower" aria-hidden="true">
+    <img id="peppaSprite" src="assets/peppa/idle_1.png" alt="" draggable="false" />
+  </div>
+
+  <div class="toast" id="toast" role="status">Link will be added soon ✦</div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

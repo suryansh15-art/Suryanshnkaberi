@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#09070c" />
+  <title>Puzzle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <section id="startScreen">
+      <div class="glass-card start-card">
+        <button id="startPuzzleBtn" type="button">Start Puzzle</button>
+      </div>
+    </section>
+
+    <section id="videoFlash" class="hidden" aria-hidden="true">
+      <video id="flashVideo" playsinline preload="auto" muted>
+        <source src="assets/flash-video.mp4" type="video/mp4" />
+      </video>
+    </section>
+
+    <section id="continueScreen" class="hidden">
+      <button id="continuePuzzleBtn" type="button">Continue Puzzle</button>
+    </section>
+
+    <section id="finalReveal" class="hidden">
+      <img id="finalImage" src="assets/puzzle-image.png" alt="Completed puzzle" />
+      <div id="finalCaption">the best memory of ours</div>
+    </section>
+
+    <div id="musicControls" class="hidden">
+      <button id="musicToggle" type="button" aria-label="Pause music">♫</button>
+      <button id="nextTrackBtn" type="button" aria-label="Next song">›</button>
+      <span id="trackName">Phool</span>
+    </div>
+
+    <audio id="bgMusic" preload="auto"></audio>
+    <canvas id="puzzleCanvas" aria-label="Interactive 64-piece jigsaw puzzle"></canvas>
+
+    <div id="topBar">
+      <div id="progress">0 / 64</div>
+      <button id="shuffleBtn" type="button">Shuffle</button>
+    </div>
+
+    <div id="startHint">
+      Drag the pieces into place
+    </div>
+</main>
+
+  <script src="script.js"></script>
+</body>
+</html>

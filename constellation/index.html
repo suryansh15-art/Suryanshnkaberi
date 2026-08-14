@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#030a1b"><title>The Constellation of Us</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="intro" class="intro"><div class="introInner"><p>Every star carries a story.</p><p>Tonight...</p><p>touch ours.</p><button id="enterBtn">Enter the Sky</button></div></div>
+<main id="app" class="hidden">
+  <div id="viewport" class="viewport">
+    <div id="world" class="world">
+      <canvas id="stars"></canvas>
+      <div class="moon"><span>also kaberi</span></div>
+      <div id="memoryStars"></div>
+      <div id="shootingStars"></div>
+    </div>
+    <header><div><small>11 AUGUST</small><h1>The Constellation of Us</h1></div><div id="counter">0 / 31 Stars Found</div></header>
+    <div class="horizonGlow"></div>
+    <div class="ground"><div class="hill back"></div><div class="hill front"></div><div class="grass"></div></div>
+    <div class="couple" aria-label="Suryansh holding Kaberi">
+      <div class="name kabName">Kaberi</div><div class="name surName">Suryansh</div>
+      <div class="kaberi"><div class="kHead"></div><div class="kHair"></div><div class="kBody"></div><div class="kLeg"></div></div>
+      <div class="suryansh"><div class="sHead"></div><div class="sHair"></div><div class="sBody"></div><div class="sLeg"></div><div class="hugArm armOne"></div><div class="hugArm armTwo"></div></div>
+    </div>
+    <div id="hint" class="hint">Drag the sky in any direction. Tap a brighter star.</div>
+  </div>
+</main>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="backdrop"></div><section class="card"><button id="closeModal" class="close">×</button><div class="modalHead"><span id="memoryNumber"></span><h2 id="memoryTitle"></h2></div><div id="mediaArea" class="mediaArea"></div><div id="dots" class="dots"></div><p id="caption"></p></section></div>
+<script src="memories.js"></script><script src="script.js"></script>
+</body></html>

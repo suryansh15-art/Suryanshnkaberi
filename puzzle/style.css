@@ -1,0 +1,325 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #09070c;
+}
+
+body {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255,255,255,.08), transparent 35%),
+    #09070c;
+}
+
+#puzzleCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+#puzzleCanvas.dragging {
+  cursor: grabbing;
+}
+
+#topBar {
+  position: fixed;
+  z-index: 10;
+  top: max(14px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px 7px 13px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 999px;
+  background: rgba(15, 12, 20, .52);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+#progress {
+  min-width: 62px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 14px;
+  color: #151018;
+  background: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+#startHint {
+  position: fixed;
+  z-index: 9;
+  left: 50%;
+  bottom: max(20px, calc(env(safe-area-inset-bottom) + 12px));
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 999px;
+  background: rgba(13,10,17,.58);
+  backdrop-filter: blur(12px);
+  color: rgba(255,255,255,.86);
+  font-size: 13px;
+  transition: opacity .4s ease;
+  pointer-events: none;
+}
+
+
+
+.hidden {
+  display: none !important;
+}
+
+
+
+@media (max-width: 560px) {
+  #topBar {
+    top: max(9px, env(safe-area-inset-top));
+  }
+
+  #passwordForm {
+    flex-direction: column;
+  }
+
+  #passwordForm button {
+    width: 100%;
+  }
+}
+
+
+.hidden {
+  display: none !important;
+}
+
+#startScreen,
+#continueScreen,
+#videoFlash,
+#finalReveal {
+  position: fixed;
+  inset: 0;
+}
+
+#startScreen {
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    linear-gradient(rgba(5,4,8,.42), rgba(5,4,8,.72)),
+    url("assets/puzzle-image.png") center/cover no-repeat;
+}
+
+#startScreen::before {
+  content: "";
+  position: absolute;
+  inset: -36px;
+  backdrop-filter: blur(22px);
+  background: rgba(4,3,7,.16);
+}
+
+.glass-card {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 26px;
+  background: rgba(15,12,20,.48);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 80px rgba(0,0,0,.45);
+}
+
+#startPuzzleBtn,
+#continuePuzzleBtn {
+  min-width: 200px;
+  padding: 16px 26px;
+  font-size: 18px;
+  box-shadow: 0 14px 40px rgba(0,0,0,.32);
+}
+
+#videoFlash {
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(4, 3, 7, .78);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+#videoFlash.show {
+  opacity: 1;
+}
+
+#flashVideo {
+  width: min(86vw, 760px);
+  height: auto;
+  max-height: 62vh;
+  object-fit: contain;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 22px;
+  background: #000;
+  box-shadow: 0 24px 80px rgba(0,0,0,.62);
+  transform: scale(.96);
+  transition: transform .25s ease;
+}
+
+#videoFlash.show #flashVideo {
+  transform: scale(1);
+}
+
+@media (max-width: 560px) {
+  #videoFlash {
+    padding: 14px;
+  }
+
+  #flashVideo {
+    width: 92vw;
+    max-height: 55vh;
+    border-radius: 16px;
+  }
+}
+
+#continueScreen {
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  background: rgba(0,0,0,.84);
+  backdrop-filter: blur(8px);
+}
+
+#finalReveal {
+  z-index: 100;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #050407;
+  opacity: 0;
+  transition: opacity .7s ease;
+}
+
+#finalReveal.show {
+  opacity: 1;
+}
+
+#finalImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1);
+  filter: brightness(.92);
+}
+
+#finalReveal.show #finalImage {
+  animation: finalZoom 8s ease-out forwards;
+}
+
+#finalCaption {
+  position: absolute;
+  left: 50%;
+  bottom: max(34px, calc(env(safe-area-inset-bottom) + 22px));
+  transform: translate(-50%, 18px);
+  width: min(92vw, 760px);
+  text-align: center;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(24px, 5vw, 54px);
+  font-style: italic;
+  letter-spacing: .02em;
+  text-shadow: 0 5px 22px rgba(0,0,0,.8);
+  opacity: 0;
+}
+
+#finalReveal.show #finalCaption {
+  animation: captionIn 1.2s ease 1s forwards;
+}
+
+@keyframes finalZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.09); }
+}
+
+@keyframes captionIn {
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+#musicControls {
+  position: fixed;
+  z-index: 20;
+  right: 14px;
+  top: max(14px, env(safe-area-inset-top));
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: min(62vw, 300px);
+  padding: 7px 10px 7px 7px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 999px;
+  background: rgba(13,10,17,.58);
+  backdrop-filter: blur(14px);
+}
+
+#musicToggle,
+#nextTrackBtn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  flex: 0 0 auto;
+  font-size: 18px;
+}
+
+#trackName {
+  overflow: hidden;
+  color: rgba(255,255,255,.88);
+  font-size: 12px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  #musicControls {
+    right: 9px;
+    top: max(61px, calc(env(safe-area-inset-top) + 52px));
+    max-width: 58vw;
+  }
+}
